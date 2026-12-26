@@ -1,0 +1,89 @@
+{
+  "type": "FeatureCollection",
+  "name": "transportasi_trenggalek",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 1,
+        "nama": "Terminal Surodakan (Tipe A)",
+        "kategori": "Transportasi Publik",
+        "kecamatan": "Trenggalek",
+        "alamat": "Jl. Ki Sarmidi Mangunsarkoro, Kelurahan Surodakan, Kec. Trenggalek, Kabupaten Trenggalek, Jawa Timur 66316",
+        "deskripsi": "Terminal bus utama Tipe A di Kabupaten Trenggalek yang menjadi simpul pelayanan angkutan bus Antar Kota Antar Provinsi (AKAP) serta Antar Kota Dalam Provinsi (AKDP).",
+        "fasilitas": [
+          "Layanan bus AKAP & AKDP",
+          "Data fasilitas detail belum tersedia"
+        ],
+        "sumber": "OpenStreetMap (way/265004584); Wikipedia Bahasa Indonesia"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [111.717601, -8.048413]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 2,
+        "nama": "Terminal Panggul (Tipe C)",
+        "kategori": "Transportasi Publik",
+        "kecamatan": "Panggul",
+        "alamat": "Jl. Diponegoro, Desa Wonocoyo, Kec. Panggul, Kabupaten Trenggalek, Jawa Timur 66364",
+        "deskripsi": "Terminal Tipe C yang menjadi simpul angkutan pedesaan dan penghubung mobilitas wilayah barat daya Kabupaten Trenggalek dekat perbatasan Kabupaten Pacitan.",
+        "fasilitas": [
+          "Layanan angkutan pedesaan & transit lokal"
+        ],
+        "sumber": "OpenStreetMap (way/329624027); Kabar Trenggalek"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [111.454173, -8.244664]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 3,
+        "nama": "Terminal Kampak (Tipe C)",
+        "kategori": "Transportasi Publik",
+        "kecamatan": "Kampak",
+        "alamat": "Kawasan Pasar Kampak, Kec. Kampak, Kabupaten Trenggalek, Jawa Timur",
+        "deskripsi": "Terminal Tipe C di dekat Pasar Kampak yang berperan sebagai titik transit penting penghubung wilayah tengah menuju kecamatan selatan Kabupaten Trenggalek.",
+        "fasilitas": [
+          "Titik transit angkutan pedesaan"
+        ],
+        "sumber": "Kabar Trenggalek; Jawa Pos"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [111.669002, -8.179029]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 4,
+        "nama": "Terminal MPU Jalan Dewi Sartika",
+        "kategori": "Transportasi Publik",
+        "kecamatan": "Trenggalek",
+        "alamat": "Jl. Dewi Sartika, Kec. Trenggalek, Kabupaten Trenggalek, Jawa Timur 66311",
+        "deskripsi": "Titik pangkalan dan transit Mobil Penumpang Umum (MPU) bagi angkutan pedesaan di kawasan perkotaan Kabupaten Trenggalek.",
+        "fasilitas": [
+          "Area transit & pemberhentian MPU"
+        ],
+        "sumber": "OpenStreetMap (way/325855934); Jawa Pos"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [111.709253, -8.056181]
+      }
+    }
+  ]
+}

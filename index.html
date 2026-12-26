@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Trenggalekku — Website GIS interaktif persebaran objek wisata, ruang terbuka hijau (RTH), dan fasilitas transportasi publik Kabupaten Trenggalek, Jawa Timur." />
+  <title>Trenggalekku — Web GIS Wisata &amp; Fasilitas Publik</title>
+
+  <!-- Google Fonts: Poppins & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 (CDN) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ========== NAVBAR ========== -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#beranda" class="brand" aria-label="Trenggalekku Beranda">
+        <img src="assets/icons/logo.svg" alt="Logo Trenggalekku" class="brand__logo" width="38" height="38" />
+        <div class="brand__text">
+          <span class="brand__name">Trenggalekku</span>
+          <span class="brand__tag">Web GIS Pariwisata &amp; Publik</span>
+        </div>
+      </a>
+
+      <nav class="nav" id="navMenu" aria-label="Navigasi Utama">
+        <ul class="nav__list">
+          <li><a href="#beranda" class="nav__link active">Beranda</a></li>
+          <li><a href="#destinasi-unggulan" class="nav__link">Destinasi Unggulan</a></li>
+        </ul>
+        <a href="peta.html" class="btn btn--primary btn--sm nav__cta">
+          <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
+          <span>Jelajahi Peta</span>
+        </a>
+      </nav>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navMenu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== HERO SECTION ========== -->
+    <section class="hero" id="beranda">
+      <div class="hero__bg" role="img" aria-label="Panorama teluk pantai dan perbukitan hijau khas Kabupaten Trenggalek"></div>
+      <div class="hero__overlay"></div>
+      <div class="container hero__content">
+        <span class="hero__badge">
+          <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+          Kabupaten Trenggalek, Jawa Timur
+        </span>
+        <h1 class="hero__title">Jelajahi Keindahan Trenggalek</h1>
+        <p class="hero__subtitle">
+          Temukan destinasi wisata, ruang terbuka hijau, dan fasilitas publik Kabupaten Trenggalek melalui peta digital interaktif.
+        </p>
+        <div class="hero__actions">
+          <a href="./peta.html" class="btn btn--accent btn--lg">
+            <i class="fa-solid fa-compass" aria-hidden="true"></i>
+            <span>Jelajahi Sekarang</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== STATISTIK DATA (DINAMIS DARI GEOJSON) ========== -->
+    <section class="stats-section" id="statistik" aria-labelledby="statsHeading">
+      <div class="container">
+        <h2 id="statsHeading" class="sr-only">Statistik Data Spasial</h2>
+        <div class="stats-grid">
+          <a href="peta.html?kategori=wisata" class="stat-card stat-card--link" data-category="wisata">
+            <div class="stat-card__icon stat-card__icon--wisata">
+              <i class="fa-solid fa-umbrella-beach" aria-hidden="true"></i>
+            </div>
+            <div class="stat-card__body">
+              <p class="stat-card__label">Total Lokasi Wisata</p>
+              <p class="stat-card__value" id="statWisata" aria-live="polite">
+                <span class="stat-skeleton">—</span>
+              </p>
+              <p class="stat-card__meta" id="statusWisata">Memuat data GeoJSON…</p>
+            </div>
+            <i class="fa-solid fa-arrow-right stat-card__arrow" aria-hidden="true"></i>
+          </a>
+
+          <a href="peta.html?kategori=rth" class="stat-card stat-card--link" data-category="rth">
+            <div class="stat-card__icon stat-card__icon--rth">
+              <i class="fa-solid fa-tree" aria-hidden="true"></i>
+            </div>
+            <div class="stat-card__body">
+              <p class="stat-card__label">Total Ruang Terbuka Hijau</p>
+              <p class="stat-card__value" id="statRth" aria-live="polite">
+                <span class="stat-skeleton">—</span>
+              </p>
+              <p class="stat-card__meta" id="statusRth">Memuat data GeoJSON…</p>
+            </div>
+            <i class="fa-solid fa-arrow-right stat-card__arrow" aria-hidden="true"></i>
+          </a>
+
+          <a href="peta.html?kategori=transportasi" class="stat-card stat-card--link" data-category="transportasi">
+            <div class="stat-card__icon stat-card__icon--transport">
+              <i class="fa-solid fa-bus" aria-hidden="true"></i>
+            </div>
+            <div class="stat-card__body">
+              <p class="stat-card__label">Fasilitas Transportasi Publik</p>
+              <p class="stat-card__value" id="statTransportasi" aria-live="polite">
+                <span class="stat-skeleton">—</span>
+              </p>
+              <p class="stat-card__meta" id="statusTransportasi">Memuat data GeoJSON…</p>
+            </div>
+            <i class="fa-solid fa-arrow-right stat-card__arrow" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== KATEGORI LAYER & AKSES PETA FULLSCREEN ========== -->
+    <section class="categories-section" id="kategori" aria-labelledby="categoriesHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="categoriesHeading" class="section-title">Jelajahi Berdasarkan Kategori</h2>
+          </div>
+        </div>
+
+        <div class="category-grid">
+          <article class="category-card">
+            <div class="category-card__top">
+              <span class="category-card__icon category-card__icon--wisata">
+                <i class="fa-solid fa-umbrella-beach" aria-hidden="true"></i>
+              </span>
+            </div>
+            <h3>Objek Wisata</h3>
+            <p>
+              Persebaran destinasi pantai pesisir selatan, goa, tebing alam, perbukitan paralayang, hingga air terjun di Kabupaten Trenggalek.
+            </p>
+            <a href="peta.html?kategori=wisata" class="category-card__link">
+              <span>Buka Wisata di Peta</span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </article>
+
+          <article class="category-card">
+            <div class="category-card__top">
+              <span class="category-card__icon category-card__icon--rth">
+                <i class="fa-solid fa-tree" aria-hidden="true"></i>
+              </span>
+            </div>
+            <h3>Ruang Terbuka Hijau</h3>
+            <p>
+              Daftar alun-alun, hutan kota, taman rekreasi publik, dan ruang hijau terbuka yang mendukung kenyamanan warga serta kualitas lingkungan.
+            </p>
+            <a href="peta.html?kategori=rth" class="category-card__link">
+              <span>Buka RTH di Peta</span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </article>
+
+          <article class="category-card">
+            <div class="category-card__top">
+              <span class="category-card__icon category-card__icon--transport">
+                <i class="fa-solid fa-bus" aria-hidden="true"></i>
+              </span>
+            </div>
+            <h3>Transportasi Publik</h3>
+            <p>
+              Simpul terminal bus Tipe A, terminal Tipe C di tingkat kecamatan, serta titik transit angkutan pedesaan/MPU yang telah terverifikasi.
+            </p>
+            <a href="peta.html?kategori=transportasi" class="category-card__link">
+              <span>Buka Transportasi di Peta</span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== DESTINASI UNGGULAN ========== -->
+    <section class="featured-section" id="destinasi-unggulan" aria-labelledby="featuredHeading">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="section-eyebrow">DESTINASI UNGGULAN</span>
+          <h2 id="featuredHeading" class="section-title">Destinasi Unggulan Trenggalek</h2>
+          <p class="section-desc">
+            Beberapa tempat yang bisa jadi awal penjelajahanmu.
+          </p>
+        </div>
+
+        <div class="featured-grid" id="featuredGrid" aria-live="polite">
+          <p class="featured-loading">Memuat destinasi unggulan dari data GeoJSON…</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="#beranda" class="brand brand--footer">
+          <img src="assets/icons/logo.svg" alt="Logo Trenggalekku" class="brand__logo" width="36" height="36" />
+          <div class="brand__text">
+            <span class="brand__name">Trenggalekku</span>
+            <span class="brand__tag">Web GIS Pariwisata &amp; Publik</span>
+          </div>
+        </a>
+        <p class="footer__desc">
+          Peta digital interaktif persebaran objek wisata, ruang terbuka hijau, dan fasilitas transportasi publik di Kabupaten Trenggalek, Provinsi Jawa Timur, Indonesia.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="footer__heading">Sumber Data</h3>
+        <ul class="footer__list">
+          <li>OpenStreetMap</li>
+          <li>Disparbud Kab. Trenggalek</li>
+          <li>Dinas PKPLH Kab. Trenggalek</li>
+          <li>SATU DATA STATISTIK SEKTORAL KABUPATEN TRENGGALEK</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer__heading">Identitas Proyek</h3>
+        <ul class="footer__list">
+          <li>Mata Kuliah: Sistem Informasi Geografis (SIG)</li>
+          <li>Penyusun: Enwa Wahyu Aditama</li>
+          <li>NIM: 2400018138</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
+        <p>&copy; 2026 Trenggalekku</p>
+        <p>Data peta dasar &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== SCRIPTS ========== -->
+  <!-- Ringan: memuat statistik dinamis & destinasi unggulan langsung dari file GeoJSON -->
+  <script src="js/stats.js"></script>
+  <script src="js/featured.js"></script>
+  <script src="js/lightbox.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Peta GIS interaktif fullscreen persebaran objek wisata, ruang terbuka hijau (RTH), dan fasilitas transportasi publik Kabupaten Trenggalek." />
+  <title>Peta Interaktif — Trenggalekku</title>
+
+  <!-- Google Fonts: Poppins & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 (CDN) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Leaflet.js 1.9.4 CSS (CDN) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="map-page">
+  <!-- ========== COMPACT FULLSCREEN NAVBAR ========== -->
+  <header class="navbar map-navbar" id="navbar">
+    <div class="map-navbar__inner">
+      <a href="index.html" class="brand" aria-label="Kembali ke Beranda Trenggalekku">
+        <img src="assets/icons/logo.svg" alt="Logo Trenggalekku" class="brand__logo" width="34" height="34" />
+        <div class="brand__text">
+          <span class="brand__name">Trenggalekku</span>
+          <span class="brand__tag">Peta Interaktif Fullscreen</span>
+        </div>
+      </a>
+
+      <nav class="nav" id="navMenu" aria-label="Navigasi Utama">
+        <ul class="nav__list">
+          <li><a href="#beranda" class="nav__link active">Beranda</a></li>
+          <li><a href="./index.html#destinasi-unggulan" class="nav__link">Destinasi Unggulan</a></li>
+        </ul>
+        <a href="index.html" class="btn btn--outline-sm nav__back">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          <span>Info Proyek</span>
+        </a>
+      </nav>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navMenu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========== FULLSCREEN MAP WORKSPACE ========== -->
+  <main class="fullscreen-workspace" aria-label="Ruang kerja peta interaktif Kabupaten Trenggalek">
+    <!-- Collapsible Floating / Docked Sidebar -->
+    <aside class="map-sidebar map-drawer" id="mapDrawer" aria-label="Panel Pencarian dan Filter Peta">
+      <div class="drawer-header">
+        <div>
+          <span class="drawer-header__eyebrow">Web GIS Trenggalek</span>
+          <h1 class="drawer-header__title">Eksplorasi Lokasi</h1>
+        </div>
+        <button type="button" class="drawer-close-btn" id="drawerCloseBtn" aria-label="Tutup panel samping" title="Sembunyikan panel">
+          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Mini Statistik Dinamis (dari GeoJSON) -->
+      <div class="drawer-stats" aria-label="Ringkasan jumlah lokasi">
+        <div class="mini-stat mini-stat--wisata">
+          <strong id="statWisata">—</strong>
+          <span>Wisata</span>
+          <small id="statusWisata" class="sr-only">Memuat…</small>
+        </div>
+        <div class="mini-stat mini-stat--rth">
+          <strong id="statRth">—</strong>
+          <span>RTH</span>
+          <small id="statusRth" class="sr-only">Memuat…</small>
+        </div>
+        <div class="mini-stat mini-stat--transport">
+          <strong id="statTransportasi">—</strong>
+          <span>Transport</span>
+          <small id="statusTransportasi" class="sr-only">Memuat…</small>
+        </div>
+      </div>
+
+      <!-- Scrollable Controls -->
+      <div class="drawer-body">
+        <!-- Pencarian Lokasi -->
+        <div class="sidebar-block">
+          <label for="searchInput" class="sidebar-label">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            Cari Lokasi
+          </label>
+          <div class="search-box">
+            <input
+              type="search"
+              id="searchInput"
+              class="search-input"
+              placeholder="Masukkan lokasi"
+              autocomplete="off"
+              aria-label="Cari lokasi wisata atau fasilitas publik"
+              aria-controls="searchResults"
+            />
+            <button type="button" id="clearSearchBtn" class="search-clear" aria-label="Hapus kata kunci pencarian" hidden>
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div id="searchResults" class="search-results" role="listbox" aria-label="Hasil pencarian lokasi" hidden></div>
+        </div>
+
+        <!-- Filter Kategori -->
+        <div class="sidebar-block">
+          <div class="sidebar-label-row">
+            <span class="sidebar-label">
+              <i class="fa-solid fa-filter" aria-hidden="true"></i>
+              Filter Kategori
+            </span>
+            <button type="button" id="resetFilterBtn" class="link-btn">Reset Filter</button>
+          </div>
+          <div class="filter-group" role="group" aria-label="Filter berdasarkan kategori lokasi">
+            <button type="button" class="filter-chip active" data-filter="all" aria-pressed="true">
+              <span class="filter-chip__dot filter-chip__dot--all"></span>
+              <span>Semua Lokasi</span>
+              <span class="filter-chip__count" id="countAll">0</span>
+            </button>
+            <button type="button" class="filter-chip" data-filter="wisata" aria-pressed="false">
+              <span class="filter-chip__dot filter-chip__dot--wisata"></span>
+              <span>Wisata</span>
+              <span class="filter-chip__count" id="countWisata">0</span>
+            </button>
+            <button type="button" class="filter-chip" data-filter="rth" aria-pressed="false">
+              <span class="filter-chip__dot filter-chip__dot--rth"></span>
+              <span>Ruang Terbuka Hijau</span>
+              <span class="filter-chip__count" id="countRth">0</span>
+            </button>
+            <button type="button" class="filter-chip" data-filter="transportasi" aria-pressed="false">
+              <span class="filter-chip__dot filter-chip__dot--transport"></span>
+              <span>Transportasi Publik</span>
+              <span class="filter-chip__count" id="countTransportasi">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel Informasi Rute -->
+        <div class="sidebar-block route-panel" id="routePanel" aria-live="polite" hidden>
+          <div class="sidebar-label-row">
+            <span class="sidebar-label">
+              <i class="fa-solid fa-route" aria-hidden="true"></i>
+              Informasi Rute
+            </span>
+            <button type="button" id="clearRouteBtn" class="btn-danger-ghost">
+              <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+              Hapus Rute
+            </button>
+          </div>
+          <div id="routeLoading" class="route-loading" hidden>
+            <i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i>
+            <span id="routeLoadingText">Mengambil lokasi Anda &amp; menghitung rute…</span>
+          </div>
+          <div id="routeError" class="route-error" hidden></div>
+          <div id="routeDetails" class="route-details" hidden>
+            <div class="route-point">
+              <span class="route-point__dot route-point__dot--start"></span>
+              <div>
+                <small>Titik Awal</small>
+                <p id="routeOrigin">—</p>
+              </div>
+            </div>
+            <div class="route-point">
+              <span class="route-point__dot route-point__dot--end"></span>
+              <div>
+                <small>Tujuan</small>
+                <p id="routeDestination">—</p>
+              </div>
+            </div>
+            <div class="route-metrics">
+              <div class="route-metric">
+                <i class="fa-solid fa-road" aria-hidden="true"></i>
+                <div>
+                  <small>Jarak</small>
+                  <strong id="routeDistance">—</strong>
+                </div>
+              </div>
+              <div class="route-metric">
+                <i class="fa-solid fa-clock" aria-hidden="true"></i>
+                <div>
+                  <small>Est. Waktu</small>
+                  <strong id="routeDuration">—</strong>
+                </div>
+              </div>
+            </div>
+            <a id="routeGmapsFallback" class="btn btn--outline-sm route-gmaps-link" href="#" target="_blank" rel="noopener noreferrer">
+              <i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i>
+              Buka di Google Maps
+            </a>
+          </div>
+        </div>
+
+        <!-- Tips Ringkas -->
+        <div class="sidebar-block sidebar-tip">
+          <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+          <p>
+            Klik marker untuk detail fasilitas, koordinat, rute internal OSRM, atau navigasi Google Maps. Tekan tombol <strong>&#x2039;</strong> di atas untuk melihat peta 100% penuh.
+          </p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Backdrop untuk mobile drawer -->
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+    <!-- Fullscreen Map Canvas -->
+    <section class="fullscreen-map-wrap" aria-label="Kanvas Peta Interaktif">
+      <div id="map" class="fullscreen-map" role="region" aria-label="Peta interaktif Kabupaten Trenggalek"></div>
+
+      <!-- Tombol buka/tutup panel kontrol -->
+      <button type="button" id="drawerToggleBtn" class="map-floating-btn map-floating-btn--drawer" aria-expanded="true" aria-controls="mapDrawer" title="Tampilkan / sembunyikan panel pencarian dan filter">
+        <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+        <span>Cari &amp; Filter</span>
+      </button>
+
+      <!-- Tombol Reset Posisi Peta -->
+      <button type="button" id="resetViewBtn" class="map-floating-btn map-floating-btn--reset" title="Reset posisi peta ke seluruh lokasi">
+        <i class="fa-solid fa-crosshairs" aria-hidden="true"></i>
+        <span>Reset Peta</span>
+      </button>
+
+      <!-- Status loading / hasil AJAX mengambang di bagian bawah tengah -->
+      <div class="map-status map-status--floating" id="mapStatus" role="status" aria-live="polite">
+        <i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>
+        <span id="mapStatusText">Memuat layer data spasial menggunakan Leaflet.ajax.js…</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== SCRIPTS ========== -->
+  <!-- Leaflet.js 1.9.4 (CDN) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <!-- Leaflet.ajax.js v2.1.0 (Salinan lokal dari cdnjs) -->
+  <script src="js/L.GeoJSON.AJAX.js"></script>
+
+  <!-- Application Modules (Vanilla JS) -->
+  <script src="js/routing.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/lightbox.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
